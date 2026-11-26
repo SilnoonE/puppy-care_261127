@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Royal Golden Crown (Tier 5) -->
+    <path
+        android:fillColor="#FFD54F"
+        android:strokeColor="#E65100"
+        android:strokeWidth="2"
+        android:pathData="M6,34 L10,14 L18,24 L24,10 L30,24 L38,14 L42,34 Z" />
+    <path
+        android:fillColor="#FF5252"
+        android:pathData="M24,22 A3,3 0 1,0 24,28 A3,3 0 1,0 24,22 Z" />
+    <path
+        android:fillColor="#40C4FF"
+        android:pathData="M14,25 A2.2,2.2 0 1,0 14,29.4 A2.2,2.2 0 1,0 14,25 Z" />
+    <path
+        android:fillColor="#40C4FF"
+        android:pathData="M34,25 A2.2,2.2 0 1,0 34,29.4 A2.2,2.2 0 1,0 34,25 Z" />
+</vector>
