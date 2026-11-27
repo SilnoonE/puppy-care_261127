@@ -264,6 +264,72 @@ object PetHelper {
         return LevelUpResult(leveledUp, level, exp, maxExp, maxHunger, maxThirst, maxMood)
     }
 
+    data class DogPosition(val x: Float, val y: Float)
+
+    /**
+     * Clamps a dog stage's top-left (x, y) coordinates strictly inside the visible room safe zone.
+     */
+    fun clampDogPosition(
+        targetX: Float,
+        targetY: Float,
+        stageWidth: Float,
+        stageHeight: Float,
+        minX: Float,
+        maxRight: Float,
+        minY: Float,
+        maxBottom: Float
+    ): DogPosition {
+        val allowedMaxX = (maxRight - stageWidth).coerceAtLeast(minX)
+        val allowedMaxY = (maxBottom - stageHeight).coerceAtLeast(minY)
+        return DogPosition(
+            x = targetX.coerceIn(minX, allowedMaxX),
+            y = targetY.coerceIn(minY, allowedMaxY)
+        )
+    }
+
+    /**
+     * Converts pixel coordinates to normalized [0f..1f] ratios across the full room bounds,
+     * allowing per-breed positions to persist across screen sizes and panel expand/collapse states.
+     */
+    fun normalizeDogPosition(
+        x: Float,
+        y: Float,
+        stageWidth: Float,
+        stageHeight: Float,
+        minX: Float,
+        maxRight: Float,
+        minY: Float,
+        roomBottom: Float
+    ): DogPosition {
+        val spanX = (maxRight - stageWidth - minX).coerceAtLeast(1f)
+        val spanY = (roomBottom - stageHeight - minY).coerceAtLeast(1f)
+        return DogPosition(
+            x = ((x - minX) / spanX).coerceIn(0f, 1f),
+            y = ((y - minY) / spanY).coerceIn(0f, 1f)
+        )
+    }
+
+    /**
+     * Restores normalized [0f..1f] ratios back into clamped screen coordinates given the current panel top.
+     */
+    fun denormalizeDogPosition(
+        normX: Float,
+        normY: Float,
+        stageWidth: Float,
+        stageHeight: Float,
+        minX: Float,
+        maxRight: Float,
+        minY: Float,
+        roomBottom: Float,
+        currentBottomLimit: Float
+    ): DogPosition {
+        val spanX = (maxRight - stageWidth - minX).coerceAtLeast(0f)
+        val spanY = (roomBottom - stageHeight - minY).coerceAtLeast(0f)
+        val rawX = minX + normX.coerceIn(0f, 1f) * spanX
+        val rawY = minY + normY.coerceIn(0f, 1f) * spanY
+        return clampDogPosition(rawX, rawY, stageWidth, stageHeight, minX, maxRight, minY, currentBottomLimit)
+    }
+
     fun applyEdgeToEdgeInsets(rootView: View) {
         val initialLeft = rootView.paddingLeft
         val initialTop = rootView.paddingTop
